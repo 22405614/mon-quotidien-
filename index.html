@@ -12,63 +12,91 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#0f0f0f;
-  --bg2:#1a1a1a;
-  --bg3:#222;
-  --border:#2e2e2e;
-  --border2:#3a3a3a;
-  --text:#f0ede8;
-  --text2:#9a9690;
-  --text3:#5a5750;
+  --bg:#0f0f0f;--bg2:#1a1a1a;--bg3:#222;
+  --border:#2e2e2e;--border2:#3a3a3a;
+  --text:#f0ede8;--text2:#9a9690;--text3:#5a5750;
   --gold:#c9a84c;
-  --gold2:#a07830;
-  --green:#4a9e6a;
-  --green-bg:#1a2e22;
-  --green-border:#2a4a33;
-  --red:#c0504a;
-  --blue:#4a7fc0;
-  --blue-bg:#1a2240;
-  --radius:12px;
-  --radius-sm:8px;
-  --safe-top:env(safe-area-inset-top,0px);
-  --safe-bot:env(safe-area-inset-bottom,0px);
+  --green:#4a9e6a;--green-bg:#1a2e22;--green-border:#2a4a33;
+  --red:#c05050;--red-bg:#2e1a1a;--red-border:#4a2a2a;
+  --blue:#4a7fc0;--blue-bg:#1a2240;
+  --purple:#8a6ac0;--purple-border:#3a2a4a;
+  --orange:#c07840;--orange-bg:#2a1e10;--orange-border:#4a3020;
+  --radius:12px;--radius-sm:8px;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow:hidden}
 .app{display:flex;flex-direction:column;height:100%;max-width:680px;margin:0 auto}
-
-/* STATUS BAR SAFE AREA */
 .top-safe{height:var(--safe-top);background:var(--bg)}
-
-/* HEADER */
 .header{padding:16px 20px 12px;border-bottom:0.5px solid var(--border);flex-shrink:0}
 .header-row{display:flex;align-items:center;justify-content:space-between}
 .app-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text)}
-.header-meta{text-align:right}
-.date-str{font-size:13px;color:var(--text2);display:block}
-.streak{font-size:12px;color:var(--gold);margin-top:2px;display:block}
-
-/* CONTENT */
+.date-str{font-size:13px;color:var(--text2);display:block;text-align:right}
+.streak{font-size:12px;color:var(--gold);margin-top:2px;display:block;text-align:right}
 .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px 20px}
-
-/* NAV */
-.nav{display:flex;gap:0;border-top:0.5px solid var(--border);flex-shrink:0;padding-bottom:var(--safe-bot)}
-.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;background:none;border:none;cursor:pointer;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.04em;transition:color .2s;-webkit-appearance:none}
+.nav{display:flex;border-top:0.5px solid var(--border);flex-shrink:0;padding-bottom:var(--safe-bot)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;background:none;border:none;cursor:pointer;color:var(--text3);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;transition:color .2s;-webkit-appearance:none}
 .nav-btn.active{color:var(--gold)}
 .nav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* SECTION */
 .sec-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:20px 0 10px}
 .sec-label:first-child{margin-top:16px}
-
-/* CARD */
+.sec-label.green{color:#8ab06a}
+.sec-label.purple{color:var(--purple)}
+.sec-label.orange{color:var(--orange)}
 .card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.card-sm{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px}
+.divider{height:0.5px;background:var(--border);margin:12px 0}
+.hidden{display:none!important}
+.empty-sub{font-size:13px;color:var(--text3);text-align:center;padding:16px 0;font-style:italic}
+.empty-hint{text-align:center;padding:20px 0}
+.empty-hint p{font-size:14px;color:var(--text3);line-height:1.6}
 
-/* PRAYER TABLE */
+/* TASKS */
+.task-row{display:flex;align-items:center;gap:10px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s}
+.task-row.active-t{border-color:var(--gold);background:var(--bg3)}
+.task-row.done-t .task-lbl{text-decoration:line-through;color:var(--text3)}
+.task-row.done-t .tchk{background:var(--green);border-color:var(--green)}
+.task-row.done-t .tchk svg{opacity:1}
+.tchk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.tchk svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.task-lbl{font-size:14px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag-pill{font-size:11px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text3);white-space:nowrap;flex-shrink:0}
+.tag-pill.cours{border-color:#3a4a2a;color:#8ab06a}
+.tag-pill.religion{border-color:var(--purple-border);color:var(--purple)}
+.tag-pill.physique{border-color:var(--orange-border);color:var(--orange)}
+.done-btn-sm{font-size:11px;padding:4px 10px;border-radius:20px;border:0.5px solid var(--green-border);background:var(--green-bg);color:var(--green);cursor:pointer;white-space:nowrap;flex-shrink:0;font-family:'DM Sans',sans-serif;font-weight:500}
+.del-btn{width:26px;height:26px;border-radius:50%;border:0.5px solid var(--red-border);background:var(--red-bg);color:var(--red);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.add-row{display:flex;gap:8px;margin-bottom:8px}
+.add-inp{flex:1;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+.add-inp::placeholder{color:var(--text3)}
+.add-inp:focus{outline:none;border-color:var(--border2)}
+.add-sel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:13px}
+.add-btn{width:42px;height:42px;background:var(--gold);border:none;border-radius:var(--radius-sm);color:#0f0f0f;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+
+/* FOCUS */
+.focus-name{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);margin-bottom:4px}
+.focus-tag-lbl{font-size:13px;color:var(--text3);margin-bottom:14px}
+.dur-picker-label{font-size:12px;color:var(--text3);margin-bottom:8px}
+.dur-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.dur-chip{font-size:12px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.dur-chip.active-chip{background:var(--gold);color:#0f0f0f;border-color:transparent}
+.custom-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.custom-inp{width:64px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:6px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;text-align:center}
+.custom-inp:focus{outline:none;border-color:var(--gold)}
+.timer-num{font-size:52px;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-2px;margin-bottom:8px}
+.prog-bar{height:3px;background:var(--bg3);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;background:var(--gold);transition:width .3s}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:10px 14px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:transparent;font-size:13px;cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#0f0f0f;border-color:transparent}
+.btn.g{border-color:var(--green-border);color:var(--green)}
+.btn.r{border-color:var(--red-border);color:var(--red)}
+.btn.dur{flex:1;justify-content:center}
+.btn.dur.active-dur{background:var(--gold);color:#0f0f0f;border-color:transparent}
+
+/* PRAYER */
 .prayer-row{display:flex;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border)}
 .prayer-row:last-child{border-bottom:none}
-.prayer-row.current-p{background:none}
 .prayer-row.current-p .prayer-n{color:var(--gold)}
 .prayer-n{font-size:15px;font-weight:500;flex:1;color:var(--text)}
 .prayer-times{text-align:right;margin-right:14px}
@@ -78,48 +106,20 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .prayer-chk.done{background:var(--green);border-color:var(--green)}
 .prayer-chk svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
 .prayer-chk.done svg{opacity:1}
-.next-chip{font-size:11px;color:var(--blue);background:var(--blue-bg);border-radius:20px;padding:2px 8px;white-space:nowrap;margin-left:8px;flex-shrink:0}
-.offline-note{font-size:11px;color:var(--text3);margin-top:6px;text-align:center}
-
-/* TASKS */
-.task-row{display:flex;align-items:center;gap:12px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
-.task-row.active-t{border-color:var(--gold);background:var(--bg3)}
-.task-row.done-t .task-lbl{text-decoration:line-through;color:var(--text3)}
-.tchk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
-.done-t .tchk{background:var(--green);border-color:var(--green)}
-.done-t .tchk svg{opacity:1}
-.tchk svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.task-lbl{font-size:14px;color:var(--text);flex:1}
-.tag-pill{font-size:11px;padding:2px 8px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text3);white-space:nowrap}
-
-/* ADD ROW */
-.add-row{display:flex;gap:8px;margin-bottom:8px}
-.add-inp{flex:1;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
-.add-inp::placeholder{color:var(--text3)}
-.add-sel{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 10px;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:13px}
-.add-btn{width:42px;height:42px;background:var(--gold);border:none;border-radius:var(--radius-sm);color:#0f0f0f;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
-
-/* FOCUS CARD */
-.focus-name{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);margin-bottom:4px}
-.focus-tag{font-size:13px;color:var(--text3);margin-bottom:16px}
-.timer-num{font-size:52px;font-weight:300;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-2px;margin-bottom:8px}
-.prog-bar{height:3px;background:var(--bg3);border-radius:2px;margin-bottom:20px;overflow:hidden}
-.prog-fill{height:100%;border-radius:2px;background:var(--gold);transition:width .3s}
-.btn-row{display:flex;gap:8px}
-.btn{padding:10px 18px;border-radius:var(--radius-sm);border:0.5px solid var(--border2);background:transparent;font-size:14px;cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;display:flex;align-items:center;gap:6px;transition:all .2s}
-.btn:active{transform:scale(.97)}
-.btn.gold{background:var(--gold);color:#0f0f0f;border-color:transparent}
-.btn.outline-green{border-color:var(--green);color:var(--green)}
-.btn.dur{flex:1;justify-content:center;font-size:13px}
-.btn.dur.active-dur{background:var(--gold);color:#0f0f0f;border-color:transparent}
-.empty-hint{text-align:center;padding:24px 0}
-.empty-hint p{font-size:14px;color:var(--text3);line-height:1.6}
+.next-chip{font-size:11px;color:var(--blue);background:var(--blue-bg);border-radius:20px;padding:2px 8px;white-space:nowrap;margin-left:6px}
+.offline-note{font-size:11px;color:var(--text3);margin:6px 0 8px;text-align:center}
+.rel-row{display:flex;align-items:center;gap:12px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
+.rel-row.done-rel{border-color:var(--green-border);background:var(--green-bg)}
+.rel-lbl{flex:1;font-size:14px;color:var(--text)}
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--bg3);border:0.5px solid var(--border2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--green);border-color:var(--green)}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:var(--text2);top:2px;left:2px;transition:left .2s,background .2s}
+.toggle.on::after{left:20px;background:#fff}
 
 /* RITUALS */
 .ritual-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .ritual-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:10px}
 .ritual-card.done-r{background:var(--green-bg);border-color:var(--green-border)}
-.ritual-card.done-r .rit-lbl{color:var(--green)}
 .rit-icon{font-size:20px;flex-shrink:0}
 .rit-lbl{font-size:13px;color:var(--text2);flex:1;line-height:1.3}
 .done-r .rit-lbl{color:var(--green)}
@@ -127,12 +127,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .done-r .rit-check{background:var(--green);border-color:var(--green)}
 .rit-check svg{width:9px;height:9px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .done-r .rit-check svg{opacity:1}
-
-/* REL */
-.rel-row{display:flex;align-items:center;gap:12px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
-.rel-row.done-rel{border-color:var(--green-border)}
-.rel-lbl{flex:1;font-size:14px;color:var(--text)}
-.rel-icon{font-size:18px}
 
 /* COURS */
 .dur-row{display:flex;gap:8px;margin-bottom:14px}
@@ -143,20 +137,22 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 .metric-box{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;text-align:center}
 .metric-val{font-size:24px;font-weight:500;color:var(--text)}
 .metric-lbl{font-size:11px;color:var(--text3);margin-top:3px}
-.week-dots{display:flex;gap:6px;justify-content:space-between}
+.week-dots{display:flex;gap:6px}
 .wday{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
 .wday-letter{font-size:11px;color:var(--text3)}
 .wday-dot{width:30px;height:30px;border-radius:50%;border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text3)}
 .wday-dot.ok{background:var(--gold);border-color:var(--gold);color:#0f0f0f}
 .wday-dot.past{background:var(--bg3);border-color:var(--border2)}
 
-/* TOGGLE */
-.toggle{width:44px;height:26px;border-radius:13px;background:var(--bg3);border:0.5px solid var(--border2);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
-.toggle.on{background:var(--green);border-color:var(--green)}
-.toggle::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:var(--text2);top:2px;left:2px;transition:left .2s,background .2s}
-.toggle.on::after{left:20px;background:#fff}
-
-.hidden{display:none!important}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;z-index:200;padding-bottom:var(--safe-bot)}
+.modal-box{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius) var(--radius) 0 0;padding:24px 20px;width:100%;max-width:680px}
+.modal-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--text3);margin-bottom:20px;word-break:break-word}
+.modal-btns{display:flex;gap:8px}
+.modal-btn{flex:1;padding:13px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500}
+.modal-btn.cancel{background:var(--bg3);color:var(--text2)}
+.modal-btn.confirm{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -165,7 +161,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
   <div class="header">
     <div class="header-row">
       <span class="app-title">Mon Quotidien</span>
-      <div class="header-meta">
+      <div>
         <span class="date-str" id="date-str"></span>
         <span class="streak" id="streak-str">🔥 0 jour</span>
       </div>
@@ -174,83 +170,91 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
 
   <div class="content" id="content">
 
-    <!-- TAB FOCUS -->
+    <!-- FOCUS -->
     <div id="tab-focus">
       <p class="sec-label">Tâche du moment</p>
-      <div class="card" id="focus-card">
-        <div id="focus-empty" class="empty-hint">
-          <p>Aucune tâche sélectionnée.<br>Choisis une tâche ci-dessous.</p>
-        </div>
+      <div class="card">
+        <div id="focus-empty" class="empty-hint"><p>Aucune tâche sélectionnée.<br>Appuie sur une tâche ci-dessous.</p></div>
         <div id="focus-active" class="hidden">
           <p class="focus-name" id="f-name"></p>
-          <p class="focus-tag" id="f-tag"></p>
+          <p class="focus-tag-lbl" id="f-tag"></p>
+          <p class="dur-picker-label">Durée de la session</p>
+          <div class="dur-chips">
+            <button class="dur-chip" onclick="setFDur(10)">10 min</button>
+            <button class="dur-chip" onclick="setFDur(15)">15 min</button>
+            <button class="dur-chip active-chip" onclick="setFDur(25)">25 min</button>
+            <button class="dur-chip" onclick="setFDur(45)">45 min</button>
+            <button class="dur-chip" onclick="setFDur(60)">1 h</button>
+          </div>
+          <div class="custom-row">
+            <input class="custom-inp" type="number" id="custom-inp" placeholder="?" min="1" max="180"/>
+            <span style="font-size:13px;color:var(--text3)">min perso</span>
+            <button class="btn" style="padding:6px 12px;font-size:13px" onclick="applyCustom()">OK</button>
+          </div>
           <div class="prog-bar"><div class="prog-fill" id="f-prog" style="width:0%"></div></div>
           <div class="timer-num" id="f-timer">25:00</div>
           <div class="btn-row">
             <button class="btn gold" id="f-btn" onclick="toggleFocus()">▶ Démarrer</button>
-            <button class="btn" onclick="resetFocus()">↺ Reset</button>
-            <button class="btn outline-green" onclick="endFocus()">✓ Terminé</button>
+            <button class="btn" onclick="resetFocus()">↺</button>
+            <button class="btn g" onclick="endFocus()">✓ Terminé</button>
+            <button class="btn r" onclick="cancelFocus()">✕</button>
           </div>
         </div>
       </div>
-
-      <p class="sec-label">Tâches du jour</p>
-      <div id="task-list"></div>
+      <p class="sec-label green">Cours</p><div id="fl-cours"></div>
+      <p class="sec-label purple">Religion</p><div id="fl-religion"></div>
+      <p class="sec-label orange">Physique</p><div id="fl-physique"></div>
+      <p class="sec-label">Autre</p><div id="fl-autre"></div>
+      <div class="divider"></div>
+      <p class="sec-label">Ajouter une tâche</p>
       <div class="add-row">
         <input class="add-inp" type="text" id="new-inp" placeholder="Nouvelle tâche…" onkeydown="if(event.key==='Enter')addTask()"/>
         <select class="add-sel" id="new-tag">
-          <option>Cours</option><option>Religion</option><option>Physique</option><option>Autre</option>
+          <option value="Cours">Cours</option>
+          <option value="Religion">Religion</option>
+          <option value="Physique">Physique</option>
+          <option value="Autre">Autre</option>
         </select>
         <button class="add-btn" onclick="addTask()">+</button>
       </div>
     </div>
 
-    <!-- TAB PRIERE -->
+    <!-- PRIERE -->
     <div id="tab-priere" class="hidden">
       <p class="sec-label">Mosquée Mantes Sud — aujourd'hui</p>
-      <div class="card" style="padding:0 16px">
-        <div id="prayer-list"></div>
-      </div>
+      <div class="card" style="padding:0 16px"><div id="prayer-list"></div></div>
       <p class="offline-note" id="offline-note"></p>
-
       <p class="sec-label">Apprentissage religieux</p>
-      <div class="rel-row" id="rel-quran" onclick="toggleRel('quran')">
-        <span class="rel-icon">📖</span>
-        <span class="rel-lbl">Mémorisation / récitation Coran</span>
-        <div class="toggle" id="tog-quran"></div>
-      </div>
-      <div class="rel-row" id="rel-lecture" onclick="toggleRel('lecture')">
-        <span class="rel-icon">✍️</span>
-        <span class="rel-lbl">Lecture / étude islamique</span>
-        <div class="toggle" id="tog-lecture"></div>
-      </div>
-      <div class="rel-row" id="rel-dhikr" onclick="toggleRel('dhikr')">
-        <span class="rel-icon">🤲</span>
-        <span class="rel-lbl">Dhikr du matin et du soir</span>
-        <div class="toggle" id="tog-dhikr"></div>
+      <div class="rel-row" id="rel-quran" onclick="toggleRel('quran')"><span style="font-size:18px">📖</span><span class="rel-lbl">Mémorisation / récitation Coran</span><div class="toggle" id="tog-quran"></div></div>
+      <div class="rel-row" id="rel-lecture" onclick="toggleRel('lecture')"><span style="font-size:18px">✍️</span><span class="rel-lbl">Lecture / étude islamique</span><div class="toggle" id="tog-lecture"></div></div>
+      <div class="rel-row" id="rel-dhikr" onclick="toggleRel('dhikr')"><span style="font-size:18px">🤲</span><span class="rel-lbl">Dhikr du matin et du soir</span><div class="toggle" id="tog-dhikr"></div></div>
+      <div id="rel-tasks-section" class="hidden">
+        <p class="sec-label purple">Objectifs religieux du jour</p>
+        <div id="rel-task-list"></div>
       </div>
     </div>
 
-    <!-- TAB RITUELS -->
+    <!-- RITUELS -->
     <div id="tab-rituel" class="hidden">
       <p class="sec-label">Prendre soin de moi — aujourd'hui</p>
       <p style="font-size:13px;color:var(--text3);line-height:1.6;margin-bottom:14px">Ces actions ne sont pas une liste de plus. Ce sont des preuves que tu existes pour toi-même.</p>
       <div class="ritual-grid" id="ritual-grid"></div>
-      <div id="sat-section">
-        <p class="sec-label">Actions du samedi</p>
-        <div class="ritual-grid" id="sat-grid"></div>
+      <div id="sat-section" class="hidden"><p class="sec-label">Actions du samedi</p><div class="ritual-grid" id="sat-grid"></div></div>
+      <div id="phys-tasks-section" class="hidden">
+        <p class="sec-label orange">Objectifs physiques du jour</p>
+        <div id="phys-task-list"></div>
       </div>
     </div>
 
-    <!-- TAB COURS -->
+    <!-- COURS -->
     <div id="tab-cours" class="hidden">
       <p class="sec-label">Session d'étude</p>
       <div class="card">
-        <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Blocs courts pour éviter la paralysie du départ.</p>
+        <p style="font-size:13px;color:var(--text3);margin-bottom:12px">Blocs courts pour éviter la paralysie.</p>
         <div class="dur-row">
-          <button class="btn dur active-dur" id="dur-15" onclick="setDur(15)">15 min</button>
-          <button class="btn dur" id="dur-25" onclick="setDur(25)">25 min</button>
-          <button class="btn dur" id="dur-45" onclick="setDur(45)">45 min</button>
+          <button class="btn dur active-dur" id="cdur-15" onclick="setCD(15)">15 min</button>
+          <button class="btn dur" id="cdur-25" onclick="setCD(25)">25 min</button>
+          <button class="btn dur" id="cdur-45" onclick="setCD(45)">45 min</button>
         </div>
         <div class="prog-bar"><div class="prog-fill" id="c-prog" style="width:0%"></div></div>
         <div class="cours-timer" id="c-timer">15:00</div>
@@ -259,28 +263,12 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
           <button class="btn" onclick="resetCours()">↺ Reset</button>
         </div>
       </div>
-
-      <p class="sec-label">Modules</p>
-      <div id="cours-list">
-        <div class="task-row" onclick="selCours(this,'Révision CM')">
-          <div class="tchk"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>
-          <span class="task-lbl">Révision CM</span>
-          <span class="tag-pill">Cours</span>
-        </div>
-        <div class="task-row" onclick="selCours(this,'Fiches de révision')">
-          <div class="tchk"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>
-          <span class="task-lbl">Fiches de révision</span>
-          <span class="tag-pill">Cours</span>
-        </div>
-        <div class="task-row" onclick="selCours(this,'Exercices TD')">
-          <div class="tchk"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>
-          <span class="task-lbl">Exercices TD</span>
-          <span class="tag-pill">Cours</span>
-        </div>
-      </div>
+      <p class="sec-label green">Mes objectifs de cours</p>
+      <div id="cours-task-list"></div>
+      <div id="cours-empty" class="empty-sub hidden">Ajoute une tâche "Cours" dans Focus.</div>
     </div>
 
-    <!-- TAB BILAN -->
+    <!-- BILAN -->
     <div id="tab-bilan" class="hidden">
       <p class="sec-label">Aujourd'hui</p>
       <div class="metric-grid">
@@ -291,399 +279,235 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM San
       <p class="sec-label">Cette semaine</p>
       <div class="card"><div class="week-dots" id="week-dots"></div></div>
     </div>
+  </div>
 
-  </div><!-- end content -->
-
-  <!-- NAV BAR -->
   <nav class="nav">
-    <button class="nav-btn active" onclick="showTab('focus')" id="nav-focus">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-      Focus
-    </button>
-    <button class="nav-btn" onclick="showTab('priere')" id="nav-priere">
-      <svg viewBox="0 0 24 24"><path d="M12 2 C7 2 4 6 4 10 C4 16 12 22 12 22 C12 22 20 16 20 10 C20 6 17 2 12 2Z"/></svg>
-      Prière
-    </button>
-    <button class="nav-btn" onclick="showTab('rituel')" id="nav-rituel">
-      <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      Rituels
-    </button>
-    <button class="nav-btn" onclick="showTab('cours')" id="nav-cours">
-      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      Cours
-    </button>
-    <button class="nav-btn" onclick="showTab('bilan')" id="nav-bilan">
-      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      Bilan
-    </button>
+    <button class="nav-btn active" onclick="showTab('focus')" id="nav-focus"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Focus</button>
+    <button class="nav-btn" onclick="showTab('priere')" id="nav-priere"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 4 6 4 10c0 6 8 12 8 12s8-6 8-12c0-4-3-8-8-8z"/></svg>Prière</button>
+    <button class="nav-btn" onclick="showTab('rituel')" id="nav-rituel"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Rituels</button>
+    <button class="nav-btn" onclick="showTab('cours')" id="nav-cours"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Cours</button>
+    <button class="nav-btn" onclick="showTab('bilan')" id="nav-bilan"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Bilan</button>
   </nav>
 </div>
 
+<!-- DELETE MODAL -->
+<div class="modal-overlay hidden" id="del-modal">
+  <div class="modal-box">
+    <p class="modal-title">Supprimer cette tâche ?</p>
+    <p class="modal-sub" id="del-name"></p>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Annuler</button>
+      <button class="modal-btn confirm" onclick="confirmDel()">Supprimer</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ─── DAILY RITUALS ───────────────────────────────────────────────
-const RITUALS = [
-  {id:'face',   icon:'💧', lbl:'Nettoyer le visage'},
-  {id:'teeth',  icon:'🦷', lbl:'Brosser les dents'},
-  {id:'shower', icon:'🚿', lbl:'Douche'},
-  {id:'breakfast', icon:'☕', lbl:'Petit-déjeuner'},
-  {id:'lunch',  icon:'🍽', lbl:'Déjeuner'},
-  {id:'dinner', icon:'🌙', lbl:'Dîner'},
+const PRAYERS_NAME=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+const DAYS=['L','M','M','J','V','S','D'];
+const RITUALS=[
+  {id:'face',icon:'💧',lbl:'Nettoyer le visage'},
+  {id:'teeth',icon:'🦷',lbl:'Brosser les dents'},
+  {id:'shower',icon:'🚿',lbl:'Douche'},
+  {id:'breakfast',icon:'☕',lbl:'Petit-déjeuner'},
+  {id:'lunch',icon:'🍽',lbl:'Déjeuner'},
+  {id:'dinner',icon:'🌙',lbl:'Dîner'},
 ];
-const SAT_RITUALS = [
-  {id:'vacuum', icon:'🧹', lbl:"Passer l'aspirateur"},
-  {id:'laundry',icon:'👕', lbl:'Lessive'},
-];
-const PRAYERS_NAME = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-const DAYS_LABEL   = ['L','M','M','J','V','S','D'];
+const SAT=[{id:'vacuum',icon:'🧹',lbl:"Passer l'aspirateur"},{id:'laundry',icon:'👕',lbl:'Lessive'}];
+const FALLBACK=[{adhan:'04:30',iqamah:'04:40'},{adhan:'13:50',iqamah:'14:00'},{adhan:'17:55',iqamah:'18:05'},{adhan:'21:20',iqamah:'21:25'},{adhan:'23:15',iqamah:'23:25'}];
 
-// ─── STATE ───────────────────────────────────────────────────────
-const TODAY = new Date().toDateString();
-function defaultState(){
-  return {
-    date: TODAY,
-    prayers: [false,false,false,false,false],
-    prayerTimes: null,          // {date, times:[{adhan,iqamah}x5]}
-    rel: {quran:false,lecture:false,dhikr:false},
-    rituals: {},
-    tasks: [],
-    streak: 0,
-    week: [false,false,false,false,false,false,false]
-  };
-}
-let S = (()=>{
+const TODAY=new Date().toDateString();
+function defState(){return{date:TODAY,prayers:[false,false,false,false,false],prayerTimes:null,rel:{quran:false,lecture:false,dhikr:false},rituals:{},tasks:[],streak:0,week:[false,false,false,false,false,false,false]};}
+let S=(()=>{try{const r=JSON.parse(localStorage.getItem('mq_v5')||'null');if(r&&r.date===TODAY)return r;const ns=defState();if(r){ns.streak=r.streak||0;ns.week=r.week||ns.week;}return ns;}catch(e){return defState();}})();
+function save(){try{localStorage.setItem('mq_v5',JSON.stringify(S));}catch(e){}}
+
+// ── PRAYER ──────────────────────────────────────────────────────
+async function fetchPT(){
+  if(S.prayerTimes&&S.prayerTimes.date===TODAY){renderPrayers(S.prayerTimes.times,false);return;}
   try{
-    const raw = JSON.parse(localStorage.getItem('mq_v3')||'null');
-    if(raw && raw.date===TODAY) return raw;
-    // new day — carry streak and prayerTimes cache (if same day cache)
-    const ns = defaultState();
-    if(raw){ ns.streak = raw.streak||0; ns.week = raw.week||ns.week; }
-    return ns;
-  }catch(e){ return defaultState(); }
-})();
-
-function save(){ try{ localStorage.setItem('mq_v3',JSON.stringify(S)); }catch(e){} }
-
-// ─── PRAYER TIMES from Mawaqit (with offline fallback) ──────────
-const MAWAQIT_URL = 'https://mawaqit.net/fr/mosquee-mantes-sud';
-// Fallback: last known hardcoded values for this time of year (May)
-const FALLBACK_TIMES = [
-  {adhan:'04:30',iqamah:'04:40'},
-  {adhan:'13:50',iqamah:'14:00'},
-  {adhan:'17:55',iqamah:'18:05'},
-  {adhan:'21:20',iqamah:'21:25'},
-  {adhan:'23:15',iqamah:'23:25'},
-];
-
-async function fetchPrayerTimes(){
-  // Check if we already have today's times cached
-  if(S.prayerTimes && S.prayerTimes.date === TODAY){
-    renderPrayers(S.prayerTimes.times, false);
-    return;
-  }
-  try{
-    // Mawaqit provides a JSON endpoint for their mosque pages
-    const url = 'https://mawaqit.net/fr/mosquee-mantes-sud/data';
-    const r = await fetch(url, {signal: AbortSignal.timeout(6000)});
-    const data = await r.json();
-    // Mawaqit returns times in array format: [fajr, shuruq, dhuhr, asr, maghrib, isha]
-    // We need indices: 0=fajr,2=dhuhr,3=asr,4=maghrib,5=isha
-    const t = data.times || [];
-    const iq = data.iqamaTime || {};
-    const times = [
-      {adhan: t[0]||'--:--', iqamah: iq.fajr||iq['0']||addMin(t[0],10)},
-      {adhan: t[2]||'--:--', iqamah: iq.dhuhr||iq['2']||addMin(t[2],10)},
-      {adhan: t[3]||'--:--', iqamah: iq.asr  ||iq['3']||addMin(t[3],10)},
-      {adhan: t[4]||'--:--', iqamah: iq.maghrib||iq['4']||addMin(t[4],5)},
-      {adhan: t[5]||'--:--', iqamah: iq.isha ||iq['5']||addMin(t[5],10)},
-    ];
-    S.prayerTimes = {date:TODAY, times};
-    save();
-    renderPrayers(times, false);
-  } catch(e){
-    // Offline or error: use cached or fallback
-    const cached = S.prayerTimes;
-    if(cached){
-      renderPrayers(cached.times, true);
-    } else {
-      renderPrayers(FALLBACK_TIMES, true);
-    }
-  }
+    const r=await fetch('https://mawaqit.net/fr/mosquee-mantes-sud/data',{signal:AbortSignal.timeout(6000)});
+    const d=await r.json();const t=d.times||[],iq=d.iqamaTime||{};
+    const times=[{adhan:t[0]||'--:--',iqamah:iq.fajr||aM(t[0],10)},{adhan:t[2]||'--:--',iqamah:iq.dhuhr||aM(t[2],10)},{adhan:t[3]||'--:--',iqamah:iq.asr||aM(t[3],10)},{adhan:t[4]||'--:--',iqamah:iq.maghrib||aM(t[4],5)},{adhan:t[5]||'--:--',iqamah:iq.isha||aM(t[5],10)}];
+    S.prayerTimes={date:TODAY,times};save();renderPrayers(times,false);
+  }catch(e){renderPrayers(S.prayerTimes?S.prayerTimes.times:FALLBACK,true);}
 }
-
-function addMin(timeStr, m){
-  if(!timeStr||timeStr==='--:--') return '--:--';
-  try{
-    const [h,min]=timeStr.split(':').map(Number);
-    const total=h*60+min+m;
-    return String(Math.floor(total/60)%24).padStart(2,'0')+':'+String(total%60).padStart(2,'0');
-  }catch(e){ return '--:--'; }
-}
-
-function timeToDate(hhmm){
-  const [h,m]=hhmm.split(':').map(Number);
-  const d=new Date();
-  d.setHours(h,m,0,0);
-  return d;
-}
-
-function countdown(hhmm){
-  const diff = timeToDate(hhmm)-new Date();
-  if(diff<=0) return null;
-  const h=Math.floor(diff/3600000);
-  const m=Math.floor((diff%3600000)/60000);
-  return h>0 ? 'dans '+h+'h'+String(m).padStart(2,'0') : 'dans '+m+' min';
-}
-
-function renderPrayers(times, isOffline){
-  const now = new Date();
-  const pl = document.getElementById('prayer-list');
-  pl.innerHTML='';
-  const note = document.getElementById('offline-note');
-  note.textContent = isOffline
-    ? (S.prayerTimes && S.prayerTimes.date!==TODAY ? '⚠️ Hors connexion — horaires du '+S.prayerTimes.date : '⚠️ Hors connexion — horaires approximatifs')
-    : '';
-
-  let nextIdx = times.findIndex(t=>t.adhan!=='--:--'&&timeToDate(t.adhan)>now);
-
+function aM(ts,m){if(!ts||ts==='--:--')return'--:--';const[h,mn]=ts.split(':').map(Number);const tot=h*60+mn+m;return String(Math.floor(tot/60)%24).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');}
+function t2d(hhmm){const[h,m]=hhmm.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d;}
+function cd(hhmm){const diff=t2d(hhmm)-new Date();if(diff<=0)return null;const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000);return h>0?'dans '+h+'h'+String(m).padStart(2,'0'):'dans '+m+' min';}
+function renderPrayers(times,offline){
+  const pl=document.getElementById('prayer-list');pl.innerHTML='';
+  document.getElementById('offline-note').textContent=offline?'⚠️ Hors connexion — horaires approximatifs':'';
+  const ni=times.findIndex(t=>t.adhan!=='--:--'&&t2d(t.adhan)>new Date());
   times.forEach((t,i)=>{
-    const isPast = t.adhan!=='--:--' && timeToDate(t.adhan)<now;
-    const isNext = i===nextIdx;
-    const isDone = S.prayers[i];
-    const cd = isNext && t.adhan!=='--:--' ? countdown(t.adhan) : null;
-
-    const row = document.createElement('div');
-    row.className='prayer-row'+(isNext?' current-p':'');
-    row.innerHTML=`
-      <div style="flex:1">
-        <span class="prayer-n">${PRAYERS_NAME[i]}</span>
-        ${cd?`<span class="next-chip">${cd}</span>`:''}
-      </div>
-      <div class="prayer-times">
-        <div class="adhan-t">${t.adhan}</div>
-        <div class="iqamah-t">iqâma ${t.iqamah}</div>
-      </div>
-      <div class="prayer-chk${isDone?' done':''}" onclick="togglePrayer(${i})">
-        <svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg>
-      </div>`;
+    const isDone=S.prayers[i],isNext=i===ni,c=isNext&&t.adhan!=='--:--'?cd(t.adhan):null;
+    const row=document.createElement('div');row.className='prayer-row'+(isNext?' current-p':'');
+    row.innerHTML=`<div style="flex:1"><span class="prayer-n">${PRAYERS_NAME[i]}</span>${c?`<span class="next-chip">${c}</span>`:''}</div><div class="prayer-times"><div class="adhan-t">${t.adhan}</div><div class="iqamah-t">iqâma ${t.iqamah}</div></div><div class="prayer-chk${isDone?' done':''}" onclick="toggleP(${i})"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>`;
     pl.appendChild(row);
   });
-
-  document.getElementById('m-pray').textContent = S.prayers.filter(Boolean).length+'/5';
+  document.getElementById('m-pray').textContent=S.prayers.filter(Boolean).length+'/5';
 }
+function toggleP(i){S.prayers[i]=!S.prayers[i];save();renderPrayers(S.prayerTimes?S.prayerTimes.times:FALLBACK,!S.prayerTimes||S.prayerTimes.date!==TODAY);}
+function toggleRel(k){S.rel[k]=!S.rel[k];document.getElementById('tog-'+k).classList.toggle('on',S.rel[k]);document.getElementById('rel-'+k).classList.toggle('done-rel',S.rel[k]);save();}
+function initRel(){['quran','lecture','dhikr'].forEach(k=>{document.getElementById('tog-'+k).classList.toggle('on',S.rel[k]);document.getElementById('rel-'+k).classList.toggle('done-rel',S.rel[k]);});}
 
-function togglePrayer(i){
-  S.prayers[i]=!S.prayers[i];
-  save();
-  const cached = S.prayerTimes?S.prayerTimes.times:FALLBACK_TIMES;
-  renderPrayers(cached, !S.prayerTimes||S.prayerTimes.date!==TODAY);
-}
+// ── TASKS ───────────────────────────────────────────────────────
+let activeTask=null,pendingDel=null,holdT=null;
+function tagClass(tag){return{Cours:'cours',Religion:'religion',Physique:'physique'}[tag]||'';}
 
-// ─── REL TOGGLE ─────────────────────────────────────────────────
-function toggleRel(k){
-  S.rel[k]=!S.rel[k];
-  const tog=document.getElementById('tog-'+k);
-  const row=document.getElementById('rel-'+k);
-  tog.classList.toggle('on',S.rel[k]);
-  row.classList.toggle('done-rel',S.rel[k]);
-  save();
-}
-function initRel(){
-  ['quran','lecture','dhikr'].forEach(k=>{
-    document.getElementById('tog-'+k).classList.toggle('on',S.rel[k]);
-    document.getElementById('rel-'+k).classList.toggle('done-rel',S.rel[k]);
-  });
+function openModal(i){pendingDel=i;document.getElementById('del-name').textContent='"'+S.tasks[i].name+'"';document.getElementById('del-modal').classList.remove('hidden');}
+function closeModal(){pendingDel=null;document.getElementById('del-modal').classList.add('hidden');}
+function confirmDel(){
+  if(pendingDel===null)return;
+  if(activeTask===pendingDel)cancelFocus();
+  else if(activeTask!==null&&activeTask>pendingDel)activeTask--;
+  S.tasks.splice(pendingDel,1);save();renderAllTasks();closeModal();
 }
 
-// ─── RITUALS ────────────────────────────────────────────────────
-function renderRituals(){
-  const isSat = new Date().getDay()===6;
-  const rg = document.getElementById('ritual-grid');
-  rg.innerHTML='';
-  RITUALS.forEach(r=>{ rg.appendChild(makeRitual(r)); });
-  const sg=document.getElementById('sat-grid');
-  sg.innerHTML='';
-  const ss=document.getElementById('sat-section');
-  if(isSat){
-    ss.classList.remove('hidden');
-    SAT_RITUALS.forEach(r=>{ sg.appendChild(makeRitual(r)); });
-  } else {
-    ss.classList.add('hidden');
-  }
-  updateRitualMetric();
-}
-function makeRitual(r){
-  const done=!!S.rituals[r.id];
+function makeRow(t,i,withDone){
   const d=document.createElement('div');
-  d.className='ritual-card'+(done?' done-r':'');
-  d.onclick=()=>toggleRitual(r.id);
-  d.innerHTML=`<span class="rit-icon">${r.icon}</span><span class="rit-lbl">${r.lbl}</span><div class="rit-check"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>`;
+  d.className='task-row'+(t.done?' done-t':'')+(activeTask===i?' active-t':'');
+  d.addEventListener('touchstart',()=>{holdT=setTimeout(()=>openModal(i),600);},{passive:true});
+  d.addEventListener('touchend',()=>clearTimeout(holdT),{passive:true});
+  d.addEventListener('touchmove',()=>clearTimeout(holdT),{passive:true});
+  d.addEventListener('click',()=>{if(!t.done)selectTask(i);});
+  d.innerHTML=`<div class="tchk"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div><span class="task-lbl">${t.name}</span><span class="tag-pill ${tagClass(t.tag)}">${t.tag}</span>${withDone&&!t.done?`<button class="done-btn-sm" onclick="event.stopPropagation();markDone(${i})">✓ Fini</button>`:''}<button class="del-btn" onclick="event.stopPropagation();openModal(${i})">×</button>`;
   return d;
 }
-function toggleRitual(id){
-  S.rituals[id]=!S.rituals[id];
-  save(); renderRituals();
-}
-function updateRitualMetric(){
-  const isSat=new Date().getDay()===6;
-  const all=[...RITUALS,...(isSat?SAT_RITUALS:[])];
-  const done=all.filter(r=>S.rituals[r.id]).length;
-  document.getElementById('m-rit').textContent=done+'/'+all.length;
+
+function markDone(i){
+  S.tasks[i].done=true;
+  if(activeTask===i){activeTask=null;clearInterval(fInt);fRun=false;document.getElementById('focus-empty').classList.remove('hidden');document.getElementById('focus-active').classList.add('hidden');}
+  save();renderAllTasks();
 }
 
-// ─── TASKS ──────────────────────────────────────────────────────
-let activeTask=null;
-function renderTasks(){
-  const l=document.getElementById('task-list');
-  l.innerHTML='';
-  S.tasks.forEach((t,i)=>{
-    const d=document.createElement('div');
-    d.className='task-row'+(t.done?' done-t':'')+(activeTask===i?' active-t':'');
-    d.onclick=()=>selectTask(i);
-    d.innerHTML=`<div class="tchk"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div><span class="task-lbl">${t.name}</span><span class="tag-pill">${t.tag}</span>`;
-    if(t.done){const chk=d.querySelector('.tchk');chk.style.background='var(--green)';chk.style.borderColor='var(--green)';d.querySelector('svg').style.opacity='1';}
-    l.appendChild(d);
+function renderAllTasks(){
+  const cats=[['Cours','fl-cours'],['Religion','fl-religion'],['Physique','fl-physique'],['Autre','fl-autre']];
+  cats.forEach(([cat,id])=>{
+    const el=document.getElementById(id);el.innerHTML='';
+    const f=S.tasks.filter(t=>t.tag===cat);
+    if(!f.length)el.innerHTML='<p class="empty-sub">Aucune tâche.</p>';
+    else f.forEach(t=>el.appendChild(makeRow(t,S.tasks.indexOf(t),false)));
   });
+  const cEl=document.getElementById('cours-task-list'),cEmp=document.getElementById('cours-empty');
+  const cT=S.tasks.filter(t=>t.tag==='Cours');cEl.innerHTML='';
+  if(!cT.length){cEmp.classList.remove('hidden');}else{cEmp.classList.add('hidden');cT.forEach(t=>cEl.appendChild(makeRow(t,S.tasks.indexOf(t),true)));}
+  const rT=S.tasks.filter(t=>t.tag==='Religion');
+  const rS=document.getElementById('rel-tasks-section'),rL=document.getElementById('rel-task-list');rL.innerHTML='';
+  if(rT.length){rS.classList.remove('hidden');rT.forEach(t=>rL.appendChild(makeRow(t,S.tasks.indexOf(t),true)));}else rS.classList.add('hidden');
+  const pT=S.tasks.filter(t=>t.tag==='Physique');
+  const pS=document.getElementById('phys-tasks-section'),pL=document.getElementById('phys-task-list');pL.innerHTML='';
+  if(pT.length){pS.classList.remove('hidden');pT.forEach(t=>pL.appendChild(makeRow(t,S.tasks.indexOf(t),true)));}else pS.classList.add('hidden');
   document.getElementById('m-task').textContent=S.tasks.filter(t=>t.done).length;
 }
+
 function addTask(){
-  const inp=document.getElementById('new-inp');
-  const tag=document.getElementById('new-tag').value;
-  const name=inp.value.trim();
-  if(!name) return;
-  S.tasks.push({name,tag,done:false});
-  inp.value=''; save(); renderTasks();
+  const inp=document.getElementById('new-inp'),tag=document.getElementById('new-tag').value,name=inp.value.trim();
+  if(!name)return;S.tasks.push({name,tag,done:false});inp.value='';save();renderAllTasks();
 }
+
 function selectTask(i){
-  if(S.tasks[i].done) return;
+  if(S.tasks[i].done)return;
   activeTask=i;
   document.getElementById('focus-empty').classList.add('hidden');
   document.getElementById('focus-active').classList.remove('hidden');
   document.getElementById('f-name').textContent=S.tasks[i].name;
   document.getElementById('f-tag').textContent=S.tasks[i].tag;
-  resetFocus(); renderTasks();
+  document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('active-chip'));
+  const matchMin=fMax/60;
+  const m=document.querySelector(`.dur-chip[onclick="setFDur(${matchMin})"]`);
+  if(m)m.classList.add('active-chip');
+  resetFocus();renderAllTasks();
 }
 
-// ─── FOCUS TIMER ─────────────────────────────────────────────────
+// ── FOCUS TIMER ─────────────────────────────────────────────────
 let fInt=null,fRun=false,fSec=1500,fMax=1500;
+function setFDur(min){
+  fMax=min*60;
+  document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('active-chip'));
+  const b=document.querySelector(`.dur-chip[onclick="setFDur(${min})"]`);if(b)b.classList.add('active-chip');
+  resetFocus();
+}
+function applyCustom(){
+  const v=parseInt(document.getElementById('custom-inp').value);
+  if(v>0&&v<=180){fMax=v*60;document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('active-chip'));resetFocus();}
+}
 function toggleFocus(){
-  if(fRun){
-    clearInterval(fInt);fRun=false;
-    document.getElementById('f-btn').textContent='▶ Reprendre';
-  }else{
-    fRun=true;
-    document.getElementById('f-btn').textContent='⏸ Pause';
-    fInt=setInterval(()=>{
-      if(fSec>0){fSec--;updateFocusDisplay();}
-      else{clearInterval(fInt);fRun=false;document.getElementById('f-btn').textContent='✓ Fini !';}
-    },1000);
-  }
+  if(fRun){clearInterval(fInt);fRun=false;document.getElementById('f-btn').textContent='▶ Reprendre';}
+  else{fRun=true;document.getElementById('f-btn').textContent='⏸ Pause';fInt=setInterval(()=>{if(fSec>0){fSec--;updateFD();}else{clearInterval(fInt);fRun=false;document.getElementById('f-btn').textContent='✓ Fini !';}},1000);}
 }
-function resetFocus(){
-  clearInterval(fInt);fRun=false;fSec=fMax;
-  document.getElementById('f-btn').textContent='▶ Démarrer';
-  updateFocusDisplay();
-}
-function updateFocusDisplay(){
+function resetFocus(){clearInterval(fInt);fRun=false;fSec=fMax;document.getElementById('f-btn').textContent='▶ Démarrer';updateFD();}
+function updateFD(){
   const m=Math.floor(fSec/60),s=fSec%60;
   document.getElementById('f-timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   document.getElementById('f-prog').style.width=Math.round((1-fSec/fMax)*100)+'%';
 }
-function endFocus(){
-  if(activeTask===null) return;
-  S.tasks[activeTask].done=true;activeTask=null;
-  clearInterval(fInt);fRun=false;
+function endFocus(){if(activeTask!==null)markDone(activeTask);}
+function cancelFocus(){
+  activeTask=null;clearInterval(fInt);fRun=false;
   document.getElementById('focus-empty').classList.remove('hidden');
   document.getElementById('focus-active').classList.add('hidden');
-  save();renderTasks();
+  renderAllTasks();
 }
 
-// ─── COURS TIMER ─────────────────────────────────────────────────
-let cInt=null,cRun=false,cSec=900,cMax=900,cDur=15;
-function setDur(min){
-  cDur=min;cMax=min*60;cSec=cMax;
-  ['15','25','45'].forEach(d=>{
-    document.getElementById('dur-'+d).classList.toggle('active-dur',d==min);
-  });
-  resetCours();
-}
+// ── COURS TIMER ─────────────────────────────────────────────────
+let cInt=null,cRun=false,cSec=900,cMax=900;
+function setCD(min){cMax=min*60;cSec=cMax;['15','25','45'].forEach(d=>document.getElementById('cdur-'+d).classList.toggle('active-dur',d==min));resetCours();}
 function toggleCours(){
-  if(cRun){
-    clearInterval(cInt);cRun=false;
-    document.getElementById('c-btn').textContent='▶ Reprendre';
-  }else{
-    cRun=true;
-    document.getElementById('c-btn').textContent='⏸ Pause';
-    cInt=setInterval(()=>{
-      if(cSec>0){cSec--;updateCoursDisplay();}
-      else{clearInterval(cInt);cRun=false;document.getElementById('c-btn').textContent='✓ Session finie !';}
-    },1000);
-  }
+  if(cRun){clearInterval(cInt);cRun=false;document.getElementById('c-btn').textContent='▶ Reprendre';}
+  else{cRun=true;document.getElementById('c-btn').textContent='⏸ Pause';cInt=setInterval(()=>{if(cSec>0){cSec--;updateCD();}else{clearInterval(cInt);cRun=false;document.getElementById('c-btn').textContent='✓ Session finie !';}},1000);}
 }
-function resetCours(){
-  clearInterval(cInt);cRun=false;cSec=cMax;
-  document.getElementById('c-btn').textContent='▶ Démarrer';
-  updateCoursDisplay();
-}
-function updateCoursDisplay(){
+function resetCours(){clearInterval(cInt);cRun=false;cSec=cMax;document.getElementById('c-btn').textContent='▶ Démarrer';updateCD();}
+function updateCD(){
   const m=Math.floor(cSec/60),s=cSec%60;
   document.getElementById('c-timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   document.getElementById('c-prog').style.width=Math.round((1-cSec/cMax)*100)+'%';
 }
-function selCours(el,name){
-  document.querySelectorAll('#cours-list .task-row').forEach(r=>r.classList.remove('active-t'));
-  el.classList.add('active-t');
+
+// ── RITUALS ─────────────────────────────────────────────────────
+function renderRituals(){
+  const isSat=new Date().getDay()===6;
+  const rg=document.getElementById('ritual-grid');rg.innerHTML='';RITUALS.forEach(r=>rg.appendChild(mkRit(r)));
+  document.getElementById('sat-section').classList.toggle('hidden',!isSat);
+  if(isSat){const sg=document.getElementById('sat-grid');sg.innerHTML='';SAT.forEach(r=>sg.appendChild(mkRit(r)));}
+  updRitM();
+}
+function mkRit(r){
+  const done=!!S.rituals[r.id];const d=document.createElement('div');
+  d.className='ritual-card'+(done?' done-r':'');d.onclick=()=>{S.rituals[r.id]=!S.rituals[r.id];save();renderRituals();};
+  d.innerHTML=`<span style="font-size:20px">${r.icon}</span><span class="rit-lbl">${r.lbl}</span><div class="rit-check"><svg viewBox="0 0 12 12"><polyline points="1,6 4,10 11,2"/></svg></div>`;
+  return d;
+}
+function updRitM(){
+  const isSat=new Date().getDay()===6;const all=[...RITUALS,...(isSat?SAT:[])];
+  document.getElementById('m-rit').textContent=all.filter(r=>S.rituals[r.id]).length+'/'+all.length;
 }
 
-// ─── BILAN ───────────────────────────────────────────────────────
+// ── BILAN ───────────────────────────────────────────────────────
 function renderBilan(){
   const wd=document.getElementById('week-dots');wd.innerHTML='';
-  const today=new Date().getDay();
-  const todayIdx=today===0?6:today-1;
-  DAYS_LABEL.forEach((d,i)=>{
+  const ti=new Date().getDay()===0?6:new Date().getDay()-1;
+  DAYS.forEach((d,i)=>{
     const div=document.createElement('div');div.className='wday';
-    const isOk=S.week[i];
-    const isPast=i<todayIdx;
-    const cls=isOk?'ok':(isPast?'past':'');
-    div.innerHTML=`<span class="wday-letter">${d}</span><div class="wday-dot ${cls}">${isOk?'✓':''}</div>`;
+    const cls=S.week[i]?'ok':(i<ti?'past':'');
+    div.innerHTML=`<span class="wday-letter">${d}</span><div class="wday-dot ${cls}">${S.week[i]?'✓':''}</div>`;
     wd.appendChild(div);
   });
 }
 
-// ─── NAV ─────────────────────────────────────────────────────────
+// ── NAV ─────────────────────────────────────────────────────────
 const TABS=['focus','priere','rituel','cours','bilan'];
 function showTab(t){
-  TABS.forEach(id=>{
-    document.getElementById('tab-'+id).classList.toggle('hidden',id!==t);
-    document.getElementById('nav-'+id).classList.toggle('active',id===t);
-  });
+  TABS.forEach(id=>{document.getElementById('tab-'+id).classList.toggle('hidden',id!==t);document.getElementById('nav-'+id).classList.toggle('active',id===t);});
   document.getElementById('content').scrollTop=0;
-  if(t==='priere') fetchPrayerTimes();
-  if(t==='bilan') renderBilan();
+  if(t==='priere')fetchPT();if(t==='bilan')renderBilan();
 }
 
-// ─── INIT ────────────────────────────────────────────────────────
-(function init(){
-  const now=new Date();
-  const opts={weekday:'long',day:'numeric',month:'long'};
-  document.getElementById('date-str').textContent=now.toLocaleDateString('fr-FR',opts);
+// ── INIT ────────────────────────────────────────────────────────
+(function(){
+  document.getElementById('date-str').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('streak-str').textContent='🔥 '+S.streak+' jour'+(S.streak>1?'s':'');
-
-  renderTasks();
-  renderRituals();
-  updateFocusDisplay();
-  updateCoursDisplay();
-  initRel();
-
-  // Fetch prayer times on startup
-  fetchPrayerTimes();
-
-  // Refresh prayer countdown every minute
-  setInterval(()=>{
-    if(!document.getElementById('tab-priere').classList.contains('hidden')){
-      const t=S.prayerTimes?S.prayerTimes.times:FALLBACK_TIMES;
-      renderPrayers(t,!S.prayerTimes||S.prayerTimes.date!==TODAY);
-    }
-  },60000);
+  renderAllTasks();renderRituals();initRel();updateFD();updateCD();fetchPT();
+  setInterval(()=>{if(!document.getElementById('tab-priere').classList.contains('hidden'))renderPrayers(S.prayerTimes?S.prayerTimes.times:FALLBACK,!S.prayerTimes||S.prayerTimes.date!==TODAY);},60000);
 })();
 </script>
 </body>
